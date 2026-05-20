@@ -1,0 +1,12 @@
+{
+  "name": "civicrights",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Accessible constitutional rights browser interface.",
+  "author": "CivicRights Team",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "deploy": "echo \"Use GitHub Pages or another static host to deploy this site.\""
+  }
+}
