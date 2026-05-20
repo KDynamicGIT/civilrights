@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicRights - Accessible Constitutional Law for All</title>
+  <meta name="description" content="Consolidated and plain-language constitutional rights access across the globe. Resolve legal queries, read simplified terms, and compare laws.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="logo-container">
+      <span class="logo-icon">⚖️</span>
+      <h1 id="app-title" class="logo-text">CivicRights</h1>
+    </div>
+    
+    <div class="header-actions">
+      <!-- Country Selector -->
+      <div class="selector-wrapper">
+        <label for="country-select" class="sr-only">Choose Country</label>
+        <select id="country-select" class="premium-select">
+          <!-- Populated by JS -->
+        </select>
+      </div>
+      <!-- Profile Selector -->
+      <div class="profile-badge-wrapper">
+        <button id="profile-indicator-btn" class="profile-badge-btn" title="Change Profile Role">
+          <span class="profile-icon">👤</span>
+          <span id="active-profile-name">Select Profile</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h2 id="hero-title">Democratizing Constitutional Law</h2>
+      <p id="hero-subtitle">Get plain-language answers to your questions, search legal terms, and understand your rights instantly.</p>
+    </div>
+  </section>
+  <!-- Main Container -->
+  <main class="main-container">
+    
+    <!-- Onboarding Modal (Overlay) -->
+    <div id="onboarding-overlay" class="overlay">
+      <div class="onboarding-card">
+        <h2>Welcome to CivicRights</h2>
+        <p>To tailor your experience and simplify legal text to your needs, please select who you are:</p>
+        <div class="persona-options">
+          <button class="persona-btn" id="persona-citizen" data-role="Citizen">
+            <span class="persona-emoji">🏡</span>
+            <h3>Citizen</h3>
+            <p>I want straight answers about my everyday rights and safety.</p>
+          </button>
+          <button class="persona-btn" id="persona-student" data-role="Student">
+            <span class="persona-emoji">🎓</span>
+            <h3>Student</h3>
+            <p>I want to study constitutional articles, key cases, and explanations.</p>
+          </button>
+          <button class="persona-btn" id="persona-educator" data-role="Educator">
+            <span class="persona-emoji">🍎</span>
+            <h3>Educator / Teacher</h3>
+            <p>I want resources, historical contexts, and structured summaries for teaching.</p>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Country Intro Card -->
+    <div id="country-intro-card" class="glass-card country-intro">
+      <!-- Dynamically filled -->
+    </div>
+    <!-- Grid Layout for Search and Wizard -->
+    <div class="dashboard-grid">
+      
+      <!-- Left Column: Search & Explore -->
+      <section class="grid-col search-column">
+        <div class="glass-card search-main-card">
+          <h3 class="section-title">🔍 Search & Explore</h3>
+          <p class="section-desc">Search for rights, clauses, or everyday topics (e.g., "privacy", "speech", "protest").</p>
+          
+          <div class="search-box">
+            <input type="text" id="main-search-input" placeholder="Type a concept, keyword, or article..." autocomplete="off">
+            <button id="clear-search-btn" class="clear-btn hidden">&times;</button>
+          </div>
+
+          <!-- Incident input for AI lawyer -->
+          <div class="incident-box">
+            <label for="incident-textarea" class="sr-only">Describe your incident</label>
+            <textarea id="incident-textarea" rows="4" placeholder="Describe the incident in your own words (what happened, when, who was involved)..."></textarea>
+            <div class="incident-actions">
+              <button id="ask-ai-btn" class="premium-btn">Ask Lawyer AI</button>
+              <button id="clear-incident-btn" class="text-btn">Clear</button>
+            </div>
+            <div id="ai-response-container" class="ai-response hidden"></div>
+          </div>
+          
+          <!-- Autocomplete list -->
+          <div id="search-suggestions" class="suggestions-box hidden"></div>
+          
+          <!-- Search Results Area -->
+          <div id="search-results-container" class="results-container hidden">
+            <!-- Dynamically populated search cards -->
+          </div>
+          <!-- Featured Rights (Default view when no search) -->
+          <div id="featured-rights-container" class="featured-container">
+            <h4 class="sub-title">Featured Rights & Protections</h4>
+            <div id="featured-rights-list" class="featured-list">
+              <!-- Dynamically populated cards -->
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Right Column: Interactive Q&A Wizard -->
+      <section class="grid-col wizard-column">
+        <div class="glass-card wizard-card">
+          <div class="wizard-header">
+            <h3 class="section-title">⚡ Interactive Q&A Wizard</h3>
+            <button id="reset-wizard-btn" class="text-btn">Start Over</button>
+          </div>
+          <p class="section-desc">Click through specific scenarios to resolve your questions and discover legal protections.</p>
+          
+          <div id="wizard-body" class="wizard-body">
+            <!-- Dynamically injected questions and choices -->
+          </div>
+        </div>
+      </section>
+    </div>
+    <!-- Comparative Rights Explorer (Dynamic section) -->
+    <section class="glass-card comparison-section">
+      <h3 class="section-title">🌐 Compare Constitutions</h3>
+      <p class="section-desc">See how constitutional protections compare between countries on common topics.</p>
+      
+      <div class="comparison-controls">
+        <div class="comp-select-group">
+          <label for="compare-topic-select">Topic:</label>
+          <select id="compare-topic-select" class="premium-select">
+            <option value="speech">Freedom of Speech & Expression</option>
+            <option value="privacy">Privacy & Searches</option>
+            <option value="equality">Equality & Discrimination</option>
+          </select>
+        </div>
+        <div class="comp-select-group">
+          <label for="compare-country-a">Country A:</label>
+          <select id="compare-country-a" class="premium-select"></select>
+        </div>
+        <div class="comp-select-group">
+          <label for="compare-country-b">Country B:</label>
+          <select id="compare-country-b" class="premium-select"></select>
+        </div>
+      </div>
+      <div class="comparison-view-grid">
+        <div id="comparison-card-a" class="comparison-card">
+          <!-- Dynamic -->
+        </div>
+        <div id="comparison-card-b" class="comparison-card">
+          <!-- Dynamic -->
+        </div>
+      </div>
+    </section>
+    <!-- User Feedback Section -->
+    <section class="glass-card feedback-section">
+      <h3 class="section-title">💬 Help Us Improve</h3>
+      <p class="section-desc">CivicRights is built to simplify legal understanding. Share your thoughts to help us translate and simplify more laws.</p>
+      
+      <div class="feedback-grid">
+        <!-- Translate Request Form -->
+        <form id="translate-request-form" class="feedback-form">
+          <h4>Request a Plain-Language Explanation</h4>
+          <p class="form-sub">Can't find a specific law or section? Ask our community of legal tech experts to explain it.</p>
+          
+          <div class="form-group">
+            <label for="req-country">Country:</label>
+            <select id="req-country" class="premium-select" required>
+              <option value="US">United States</option>
+              <option value="IN">India</option>
+              <option value="DE">Germany</option>
+              <option value="ZA">South Africa</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="req-section">Law / Article Number (e.g. "Section 12"):</label>
+            <input type="text" id="req-section" placeholder="e.g. Article 3, Section 1" required>
+          </div>
+          <div class="form-group">
+            <label for="req-notes">Specific Question / Context:</label>
+            <textarea id="req-notes" rows="3" placeholder="What parts of this law do you find confusing?" required></textarea>
+          </div>
+          <button type="submit" id="submit-request-btn" class="premium-btn">Submit Request</button>
+        </form>
+        <!-- General Feedback -->
+        <div class="general-feedback">
+          <h4>Feedback & Clarity Logs</h4>
+          <p class="form-sub">Recent clarity ratings from users browsing articles.</p>
+          <div id="clarity-logs-container" class="clarity-logs">
+            <!-- Simulated real-time log feed -->
+            <div class="log-item">
+              <span class="log-badge rating-yes">Clear</span>
+              <span class="log-text">User marked "Fourth Amendment" search rules as easy to understand.</span>
+            </div>
+            <div class="log-item">
+              <span class="log-badge rating-no">Confusing</span>
+              <span class="log-text">User requested more plain-English examples for "Article 21 (India)".</span>
+            </div>
+          </div>
+          
+          <!-- Submit quick general feedback -->
+          <div class="quick-rate-app">
+            <p><strong>Rate your overall experience with CivicRights:</strong></p>
+            <div class="rate-buttons">
+              <button class="rate-btn" data-rating="easy">✨ Simple & Clear</button>
+              <button class="rate-btn" data-rating="ok">👍 Good, but could explain terms better</button>
+              <button class="rate-btn" data-rating="hard">⚠️ Still too much legal jargon</button>
+            </div>
+            <p id="rate-success-msg" class="success-msg hidden">Thank you for your rating!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Glossary Modal -->
+  <div id="glossary-modal" class="overlay hidden">
+    <div class="glossary-card">
+      <div class="glossary-header">
+        <h2 id="glossary-term-title">Legal Term</h2>
+        <button id="close-glossary-btn" class="close-btn">&times;</button>
+      </div>
+      <p id="glossary-term-def">Detailed definition in simple terms.</p>
+    </div>
+  </div>
+  <footer class="app-footer">
+    <p>&copy; 2026 CivicRights Project. All rights reserved. Information provided is for educational purposes only and is not legal advice.</p>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
